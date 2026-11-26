@@ -1,4 +1,4 @@
-; Copyright 2017 Richard Dymond (rjdymond@gmail.com)
+; © 2017, 2026 Richard Dymond (rjdymond@gmail.com)
 
 [Fact:tIsForToggling:'T' is for toggling]
 Pressing 'T' turns the sound on or off - but only while a game is in progress
@@ -21,3 +21,9 @@ direction of approach. He scores 60 when moving up or down over the fruit (50
 for the fruit itself, plus 10 for the green leaves, which count as a flower),
 and 100 when moving left or right over the fruit (50 for each half of the
 fruit).
+
+[Fact:variablePanicDuration:Variable panic duration]
+The guard panic timer at #R28078 is decremented once for each guard drawn (by
+the routine at #R26173) on each pass through the main loop. This means that
+when only one guard is in play, the panic lasts four times as long as it does
+when there are four guards.
