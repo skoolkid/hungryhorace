@@ -148,8 +148,9 @@ c24576 DI            ; Disable interrupts.
  24806 CALL 27170    ; Initialise the guard countdown timers.
 ; This entry point is used when moving from one maze to the next by the
 ; routines at #R26426 (in demo mode) and #R27166 (in game mode).
-*24809 LD A,(31843)  ; Pick up the current maze number (0-3).
- 24812 INC A         ; {Is it 0, 1 or 2?
+*24809 LD A,(31843)  ; Pick up the current maze number (0-3, or 255 at the
+                     ; start of a game).
+ 24812 INC A         ; {Is it 255, 0, 1 or 2?
  24813 AND 252       ; }
  24815 JR Z,24828    ; Jump if so.
  24817 LD A,(31842)  ; {Decrement the game speed parameter (unless it's already
@@ -371,8 +372,7 @@ c25167 LD A,(31865)  ; Pick up the tunnel timer.
  25233 LD C,A        ; the same direction if he can.}
  25234 JR 25247      ;
 *25236 ADD A,2       ; {Add 2 to Horace's animation frame; this has the effect
- 25238 AND 3         ; of toggling his direction between up/down and
-                     ; left/right.}
+ 25238 AND 3         ; of reversing his direction.}
  25240 CP B          ; Is it equal to the current value of the direction
                      ; indicator now?
  25241 JR NZ,25247   ; Jump if not.
@@ -426,10 +426,10 @@ c25167 LD A,(31865)  ; Pick up the tunnel timer.
  25309 IN A,(254)    ; }
  25311 AND 2         ; Is 'Z' (down) being pressed?
  25313 JR Z,25323    ; Jump if so.
- 25315 LD A,247      ; Read keys 1-2-3-4-5.
- 25317 IN A,(254)    ; Is '3' (down) being pressed?
- 25319 AND 4         ; Jump if not.
- 25321 JR NZ,25330   ;
+ 25315 LD A,247      ; {Read keys 1-2-3-4-5.
+ 25317 IN A,(254)    ; }
+ 25319 AND 4         ; Is '3' (down) being pressed?
+ 25321 JR NZ,25330   ; Jump if not.
 *25323 LD A,2        ; {Signal: 'down' key pressed.
  25325 LD (31855),A  ; }
  25328 JR 25374      ;
@@ -455,8 +455,9 @@ c25167 LD A,(31865)  ; Pick up the tunnel timer.
 *25369 LD A,3        ; {Signal: 'left' key pressed.
  25371 LD (31855),A  ; }
 *25374 LD HL,(31851) ; Pick up Horace's current location.
- 25377 CALL 27842    ; Check the tiles in front of Horace.
- 25380 CP 3          ; Is Horace facing a wall?
+ 25377 CALL 27842    ; Check the tiles next to Horace in the direction
+                     ; corresponding to the key just pressed.
+ 25380 CP 3          ; Is there a wall in that direction?
  25382 JR NZ,25389   ; Jump if not.
  25384 LD A,255      ; {Signal: no key pressed (Horace will not respond to the
  25386 LD (31855),A  ; keypress).}
@@ -543,7 +544,7 @@ c25399 LD A,(31841)  ; {Decrement the sprite movement timer.
 *25529 LD HL,(31851) ; Pick up Horace's current location.
  25532 LD (31853),HL ; Set Horace's new location.
 ; Now it's time to move the guards.
-*25535 LD HL,28070   ; Point #REGhl at the first of the guard countdown timers.
+*25535 LD HL,28070   ; Point #REGhl at the countdown timer for guard 4.
  25538 LD B,4        ; There are four guards to consider.
 *25540 PUSH BC       ; Save the guard counter.
  25541 LD A,(HL)     ; {Set the zero flag if this guard is in play.
@@ -628,8 +629,7 @@ c25562 LD A,(28094)  ; Pick up the guard's return delay counter.
  25659 LD C,A        ; }
  25660 JR 25691      ;
 *25662 ADD A,2       ; {Add 2 to the guard's current animation frame; this has
- 25664 AND 3         ; the effect of toggling his direction between up/down and
-                     ; left/right.}
+ 25664 AND 3         ; the effect of reversing his direction.}
  25666 CP B          ; Is it equal to the current value of the direction
                      ; indicator now?
  25667 JR NZ,25675   ; Jump if not.
@@ -793,7 +793,7 @@ c25886 LD HL,(31853) ; Pick up Horace's new location.
                      ; PAPER 7).
  25911 CALL 27606    ; Draw the blank sprite over Horace's current location.
 ; Now consider the guards.
-*25914 LD HL,28076   ; Point #REGhl at the last of the guard countdown timers.
+*25914 LD HL,28076   ; Point #REGhl at the countdown timer for guard 1.
  25917 LD B,1        ; #REGb will count the guards: 1, 2, 3 and 4.
 *25919 PUSH BC       ; Save the guard counter.
  25920 LD A,(HL)     ; {Set the zero flag if this guard is in play.
@@ -959,7 +959,7 @@ c26017 LD A,(31865)  ; Pick up the tunnel timer.
 ;
 ; Called from the main loop at #R25129.
 @label=DRAWGUARDS
-c26146 LD HL,28070   ; Point #REGhl at the first of the guard countdown timers.
+c26146 LD HL,28070   ; Point #REGhl at the countdown timer for guard 4.
  26149 LD B,4        ; There are four guards.
 *26151 PUSH BC       ; Save the guard counter.
  26152 LD A,(HL)     ; {Set the zero flag if this guard is in play.
@@ -1091,7 +1091,7 @@ c26276 LD HL,(31853) ; Pick up Horace's new location.
  26362 DEC C         ; Finished yet?
  26363 JR NZ,26317   ; Jump back if not.
 ; Now we throw the guards out of the park.
- 26365 LD HL,28070   ; Point #REGhl at the first guard countdown timer.
+ 26365 LD HL,28070   ; Point #REGhl at the countdown timer for guard 4.
  26368 LD B,4        ; There are four guards.
 *26370 PUSH BC       ; Save the guard counter.
  26371 LD A,(HL)     ; {Set the zero flag if this guard is already in play.
@@ -1193,8 +1193,7 @@ c26426 LD A,(31864)  ; {Decrement the number of lives.
  26528 DJNZ 26526    ; }
  26530 LD A,57       ; {Reset Horace's attribute byte (INK 1: PAPER 7).
  26532 LD (31857),A  ; }
- 26535 LD HL,28076   ; Point #REGhl at the last of the four guard countdown
-                     ; timers.
+ 26535 LD HL,28076   ; Point #REGhl at the countdown timer for guard 1.
  26538 LD B,1        ; #REGb will count four guards (1, 2, 3, 4).
 *26540 PUSH BC       ; Save the guard counter.
  26541 LD A,(HL)     ; {Set the zero flag if this guard is in play.
@@ -1335,8 +1334,8 @@ c26730 LD HL,(31851) ; Pick up Horace's current location.
  26763 OR L          ; }
  26764 JR Z,26814    ; Jump if so.
  26766 XOR A         ; Clear the carry flag. (This instruction is redundant.)
- 26767 LD BC,65      ; {Is Horace one space below the bell?
- 26770 SBC HL,BC     ;
+ 26767 LD BC,65      ; {Is Horace one space below and one space to the right of
+ 26770 SBC HL,BC     ; the bell?
  26772 LD A,H        ;
  26773 OR L          ; }
  26774 JR Z,26814    ; Jump if so.
@@ -1398,7 +1397,7 @@ c26730 LD HL,(31851) ; Pick up Horace's current location.
 ;
 ; Called from the main loop at #R25129.
 @label=CHKLUNCH
-c26887 LD HL,28070   ; Point #REGhl at the first guard countdown timer.
+c26887 LD HL,28070   ; Point #REGhl at the countdown timer for guard 4.
  26890 LD B,4        ; There are four guards to consider.
 *26892 PUSH BC       ; Save the guard counter.
  26893 LD A,(HL)     ; {Set the zero flag if this guard is in play.
@@ -1464,7 +1463,7 @@ c26914 LD A,(28094)  ; Pick up the guard's return delay counter.
 ;
 ; Called from the main loop at #R25129.
 @label=DECGTIMERS
-c26988 LD HL,28070   ; Point #REGhl at the first guard countdown timer.
+c26988 LD HL,28070   ; Point #REGhl at the countdown timer for guard 4.
  26991 LD B,4        ; There are four guards to consider.
 *26993 LD E,(HL)     ; {Pick up the countdown timer value in #REGde.
  26994 INC HL        ;
@@ -1601,15 +1600,15 @@ c27166 POP HL        ; Drop the return address from the stack.
 @label=INITGCT
 c27170 LD A,0        ; {Reset the active guard counter.
  27172 LD (27402),A  ; }
- 27175 LD HL,0       ; {Initialise the first guard countdown timer to zero.
+ 27175 LD HL,0       ; {Initialise the countdown timer for guard 4 to zero.
  27178 LD (28070),HL ; }
  27181 LD A,(31842)  ; Pick up the game speed parameter (1-8) in #REGa.
  27184 LD H,A        ; #REGhl=256*#REGa.
- 27185 LD (28072),HL ; Initialise the second guard countdown timer.
+ 27185 LD (28072),HL ; Initialise the countdown timer for guard 3.
  27188 SLA H         ; Double #REGhl.
- 27190 LD (28074),HL ; Initialise the third guard countdown timer.
+ 27190 LD (28074),HL ; Initialise the countdown timer for guard 2.
  27193 SLA H         ; Double #REGhl again.
- 27195 LD (28076),HL ; Initialise the fourth guard countdown timer.
+ 27195 LD (28076),HL ; Initialise the countdown timer for guard 1.
  27198 RET           ;
 
 ; Copy a guard buffer into the temporary location
@@ -2296,9 +2295,9 @@ c27982 PUSH BC        ; Save the tile counter.
  27996 JR Z,28002     ; Jump if so.
  27998 LD C,%11111111 ; Bits 5 and 4 of #REGa are both set.
  28000 JR 28012       ;
-*28002 LD C,%00001111 ; Bit 5 of #REGa is reset and bit 4 is set.
+*28002 LD C,%00001111 ; Bit 5 of #REGa is set and bit 4 is reset.
  28004 JR 28012       ;
-*28006 LD C,%11110000 ; Bit 5 of #REGa is set and bit 4 is reset.
+*28006 LD C,%11110000 ; Bit 5 of #REGa is reset and bit 4 is set.
  28008 JR 28012       ;
 *28010 LD C,%00000000 ; Bits 5 and 4 of #REGa are both reset.
 *28012 LD B,4         ; {Draw the top four pixel rows of the character cell
@@ -2316,9 +2315,9 @@ c27982 PUSH BC        ; Save the tile counter.
  28032 JR Z,28038     ; Jump if so.
  28034 LD C,%11111111 ; Bits 1 and 0 of #REGa are both set.
  28036 JR 28048       ;
-*28038 LD C,%00001111 ; Bit 1 of #REGa is reset and bit 0 is set.
+*28038 LD C,%00001111 ; Bit 1 of #REGa is set and bit 0 is reset.
  28040 JR 28048       ;
-*28042 LD C,%11110000 ; Bit 1 of #REGa is set and bit 0 is reset.
+*28042 LD C,%11110000 ; Bit 1 of #REGa is reset and bit 0 is set.
  28044 JR 28048       ;
 *28046 LD C,%00000000 ; Bits 1 and 0 of #REGa are both reset.
 *28048 LD B,4         ; {Draw the bottom four pixel rows of the character cell
@@ -2341,17 +2340,17 @@ c27982 PUSH BC        ; Save the tile counter.
 
 ; Guard countdown timers
 ;
-; Initialised by the routine at #R27170, and used by the routines at #R25399,
-; #R25886, #R26146, #R26276, #R26426, #R26887 and #R26988. When a guard's
-; countdown timer reaches 0, the guard is brought into play.
+; Initialised by the routine at #R27170, and used by the routines at #R24576,
+; #R25399, #R25886, #R26146, #R26276, #R26426, #R26887 and #R26988. When a
+; guard's countdown timer reaches 0, the guard is brought into play.
 @label=GUARD1CT
-g28070 DEFW 0        ; Guard 1.
+g28070 DEFW 0        ; Guard 4.
 @label=GUARD2CT
- 28072 DEFW 0        ; Guard 2.
+ 28072 DEFW 0        ; Guard 3.
 @label=GUARD3CT
- 28074 DEFW 0        ; Guard 3.
+ 28074 DEFW 0        ; Guard 2.
 @label=GUARD4CT
- 28076 DEFW 0        ; Guard 4.
+ 28076 DEFW 0        ; Guard 1.
 
 ; Guard panic timer
 ;
@@ -2417,7 +2416,7 @@ g28088 DEFW 0                 ; Current location. Used by the routines at
 ; Used by the routines at #R27199 and #R27242. See #R28088 for a description of
 ; the contents of a guard's buffer.
 @label=GUARD1BUF
-g28131 DEFW 0                 ; {Guard 1.
+g28131 DEFW 0                 ; {Guard 4.
  28133 DEFB 0                 ;
  28134 DEFB 0                 ;
  28135 DEFW 0                 ;
@@ -2427,7 +2426,7 @@ g28131 DEFW 0                 ; {Guard 1.
  28156 DEFB 0,0,0,0,0,0,0,0,0 ;
  28165 DEFB 0,0,0,0,0,0,0,0,0 ; }
 @label=GUARD2BUF
- 28174 DEFW 0                 ; {Guard 2.
+ 28174 DEFW 0                 ; {Guard 3.
  28176 DEFB 0                 ;
  28177 DEFB 0                 ;
  28178 DEFW 0                 ;
@@ -2437,7 +2436,7 @@ g28131 DEFW 0                 ; {Guard 1.
  28199 DEFB 0,0,0,0,0,0,0,0,0 ;
  28208 DEFB 0,0,0,0,0,0,0,0,0 ; }
 @label=GUARD3BUF
- 28217 DEFW 0                 ; {Guard 3.
+ 28217 DEFW 0                 ; {Guard 2.
  28219 DEFB 0                 ;
  28220 DEFB 0                 ;
  28221 DEFW 0                 ;
@@ -2447,7 +2446,7 @@ g28131 DEFW 0                 ; {Guard 1.
  28242 DEFB 0,0,0,0,0,0,0,0,0 ;
  28251 DEFB 0,0,0,0,0,0,0,0,0 ; }
 @label=GUARD4BUF
- 28260 DEFW 0                 ; {Guard 4.
+ 28260 DEFW 0                 ; {Guard 1.
  28262 DEFB 0                 ;
  28263 DEFB 0                 ;
  28264 DEFW 0                 ;
