@@ -1095,8 +1095,8 @@ c26276 LD HL,(31853) ; Pick up Horace's new location.
  26368 LD B,4        ; There are four guards.
 *26370 PUSH BC       ; Save the guard counter.
  26371 LD A,(HL)     ; {Set the zero flag if this guard is already in play.
- 26372 INC HL        ;
- 26373 OR (HL)       ; }
+ 26372 INC HL        ; There should be another '#S/INC HL/' here, which is a
+ 26373 OR (HL)       ; #BUG(thrownForALoop)(bug).}
  26374 PUSH HL       ; Save the guard countdown timer pointer.
  26375 JR NZ,26421   ; Jump if this guard has not appeared yet.
  26377 CALL 27199    ; Copy this guard's buffer into the temporary location

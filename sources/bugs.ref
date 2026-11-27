@@ -1,4 +1,4 @@
-; Copyright 2017, 2018, 2025 Richard Dymond (rjdymond@gmail.com)
+; © 2017, 2018, 2025, 2026 Richard Dymond (rjdymond@gmail.com)
 
 [Bug:freeExtraLife:Free extra life]
 Horace is given three lives before a game starts (see #R24787), but not long
@@ -44,3 +44,18 @@ a guard's buffer if there is a guard sprite tile at the corresponding location
 in the maze; so if two guards are close together and moving in the same
 direction, the one following effectively mops up the items that are obscured by
 the one in front.
+
+[Bug:thrownForALoop:Thrown for a loop]
+The loop at #R26365 is supposed to throw panicking guards out of the park, by
+first checking each of the guard countdown timers to see whether the
+corresponding guard is actually in play. However, it moves #REGhl through the
+timers at #R28070 only one byte at a time instead of two, which can lead to it
+throwing out a guard that isn't even on screen.
+
+For example, if the first and second guards (corresponding to #REGb=4 and
+#REGb=3) are in play, but the third (#REGb=2) isn't, the loop reads the second
+guard's countdown timer when #REGb=2, finds it to be zero, and so throws the
+third guard out of the park. This sets his return delay counter to 90, so when
+his countdown timer actually reaches zero, another 90 passes are made through
+the main loop before his return delay counter reaches zero and he appears on
+screen (see #R26173).

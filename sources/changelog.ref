@@ -6,6 +6,7 @@ SectionType=BulletPoints
 [Changelog:YYYYMMDD]
 -
 
+- Added a bug: #BUG(thrownForALoop)()
 - Added trivia entries:
   - #FACT(variablePanicDuration)()
   - #FACT(variableLunchDrop)()
