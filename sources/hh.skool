@@ -1132,7 +1132,8 @@ c26426 LD A,(31864)  ; {Decrement the number of lives.
  26430 LD (31864),A  ; }
  26433 XOR A         ; {Reset the tunnel timer.
  26434 LD (31865),A  ; }
- 26437 LD (28094),A  ; Reset the current guard's return delay counter.
+ 26437 LD (28094),A  ; Reset the return delay counter in the temporary guard
+                     ; buffer (this has no effect).
  26440 LD HL,16391   ; This is the display file address for the number of lives
                      ; remaining.
  26443 CALL 27663    ; Set #REGhl' to the corresponding attribute file address
