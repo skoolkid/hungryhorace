@@ -27,3 +27,9 @@ The guard panic timer at #R28078 is decremented once for each guard drawn (by
 the routine at #R26173) on each pass through the main loop. This means that
 when only one guard is in play, the panic lasts four times as long as it does
 when there are four guards.
+
+[Fact:variableLunchDrop:Variable lunch-drop interval]
+The lunch-drop countdown timer at #R31845 is decremented once for each guard
+drawn (by the routine at #R26914) on each pass through the main loop. This
+means that when only one guard is in play, the interval between lunch drops is
+four times as long as the interval when there are four guards.

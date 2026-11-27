@@ -6,7 +6,9 @@ SectionType=BulletPoints
 [Changelog:YYYYMMDD]
 -
 
-- Added a trivia entry: #FACT(variablePanicDuration)()
+- Added trivia entries:
+  - #FACT(variablePanicDuration)()
+  - #FACT(variableLunchDrop)()
 
 [Changelog:20260410]
 -
