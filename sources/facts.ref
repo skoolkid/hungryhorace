@@ -33,3 +33,12 @@ The lunch-drop countdown timer at #R31845 is decremented once for each guard
 drawn (by the routine at #R26914) on each pass through the main loop. This
 means that when only one guard is in play, the interval between lunch drops is
 four times as long as the interval when there are four guards.
+
+[Fact:edibleBell:Edible bell]
+The routine at #R26017 awards 10 points when Horace runs into an object whose
+attribute value is 60 (i.e. a flower with green INK), and 50 points if the
+object has any other attribute value. This means that the score increases not
+only when Horace eats a cherry or strawberry (attribute value 58: red INK), but
+also when he runs into the bell (attribute value 58). These 50 points for
+'eating' the bell are added just before 210 more points (60 + 150) are awarded
+for #R26814(sounding the alarm).

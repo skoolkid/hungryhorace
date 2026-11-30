@@ -891,7 +891,7 @@ c26017 LD A,(31865)  ; Pick up the tunnel timer.
  26040 LD (31859),HL ; }
  26043 JR 26055      ;
 *26045 LD HL,(31859) ; {Add 50 to the score (Horace has eaten a cherry or
- 26048 LD BC,50      ; strawberry).
+ 26048 LD BC,50      ; strawberry or run into the bell).
  26051 ADD HL,BC     ;
  26052 LD (31859),HL ; }
 ; This entry point is used by the routines at #R24576 (when initialising a
@@ -2003,7 +2003,8 @@ c27663 PUSH HL       ; Push the address/location onto the stack.
 ; Used by the routines at #R26017 and #R26276.
 ;
 ;   HL Sprite location
-; O:A 58 (cherry/strawberry), 59 (guard), 60 (flower), or 0 (none of these)
+; O:A 58 (cherry/strawberry/bell), 59 (guard), 60 (flower), or 0 (none of
+; . these)
 ; O:F Zero flag set if #REGa is 0 (nothing found)
 @label=CHKATTRS
 c27680 PUSH BC       ; Save #REGbc.
@@ -2029,7 +2030,7 @@ c27680 PUSH BC       ; Save #REGbc.
  27714 POP DE        ; Restore #REGde.
  27715 POP BC        ; Restore #REGbc.
  27716 AND A         ; Set the zero flag if no interesting tile (guard, flower,
-                     ; cherry, strawberry) was found.
+                     ; cherry, strawberry, bell) was found.
  27717 RET           ;
 
 ; Check the attribute byte at a sprite tile location
@@ -2038,28 +2039,29 @@ c27680 PUSH BC       ; Save #REGbc.
 ;
 ;   E 0, or attribute value from previous call
 ;   HL Attribute file address
-; O:E 58 (cherry/strawberry), 59 (guard), 60 (flower), or 0 (none of these)
+; O:E 58 (cherry/strawberry/bell), 59 (guard), 60 (flower), or 0 (none of
+; . these)
 @label=CHKATTR
 c27718 LD A,(HL)     ; Pick up the attribute byte.
  27719 CP 59         ; Is it magenta?
  27721 JR Z,27733    ; Jump if so (there is a guard here).
  27723 CP 58         ; Is it red?
- 27725 JR Z,27736    ; Jump if so (there is a cherry or strawberry here).
+ 27725 JR Z,27736    ; Jump if so (there is a cherry, strawberry or bell here).
  27727 CP 60         ; Is it green?
  27729 JR Z,27745    ; Jump if so (there is a flower here).
  27731 JR 27751      ;
 *27733 LD E,A        ; #REGe=59 (guard).
  27734 JR 27751      ;
-*27736 LD D,A        ; #REGd=58 (cherry or strawberry).
+*27736 LD D,A        ; #REGd=58 (cherry, strawberry or bell).
  27737 LD A,E        ; {Have we already detected a guard at the sprite's
  27738 CP 59         ; location?}
  27740 JR Z,27751    ; Jump if so (it doesn't matter that there's also a cherry
-                     ; or strawberry here).
- 27742 LD E,D        ; #REGe=58 (cherry or strawberry).
+                     ; or strawberry or bell here).
+ 27742 LD E,D        ; #REGe=58 (cherry, strawberry or bell).
  27743 JR 27751      ;
 *27745 LD D,A        ; #REGd=60 (flower).
- 27746 LD A,E        ; {Have we already detected a guard, cherry, strawberry or
- 27747 AND A         ; flower at the sprite's location?}
+ 27746 LD A,E        ; {Have we already detected a guard, cherry, strawberry,
+ 27747 AND A         ; bell or flower at the sprite's location?}
  27748 JR NZ,27751   ; Jump if so.
  27750 LD E,D        ; #REGe=60 (flower).
 *27751 RET           ;

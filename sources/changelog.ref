@@ -10,6 +10,7 @@ SectionType=BulletPoints
 - Added trivia entries:
   - #FACT(variablePanicDuration)()
   - #FACT(variableLunchDrop)()
+  - #FACT(edibleBell)()
 
 [Changelog:20260410]
 -
