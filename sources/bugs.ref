@@ -59,3 +59,14 @@ third guard out of the park. This sets his return delay counter to 90, so when
 his countdown timer actually reaches zero, another 90 passes are made through
 the main loop before his return delay counter reaches zero and he appears on
 screen (see #R26173).
+
+[Bug:unheadbuttableBell:Unheadbuttable bell]
+The routine at #R26730 checks whether Horace has sounded the alarm by comparing
+his location with that of the bell. If the bell's coordinates are (X,Y), it
+counts the bell as rung if Horace's coordinates are (X,Y), (X-1,Y), (X+1,Y),
+(X,Y-1), or (X+1,Y+1). That last pair of coordinates should probably be (X,Y+1)
+(for symmetry with (X,Y-1)), and in practice means that Horace cannot ring the
+bell from one space below it (which he would otherwise be able to do in mazes 3
+and 4).
+
+POKE #R26767(26768),64

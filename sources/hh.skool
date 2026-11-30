@@ -1335,10 +1335,11 @@ c26730 LD HL,(31851) ; Pick up Horace's current location.
  26763 OR L          ; }
  26764 JR Z,26814    ; Jump if so.
  26766 XOR A         ; Clear the carry flag. (This instruction is redundant.)
- 26767 LD BC,65      ; {Is Horace one space below and one space to the right of
- 26770 SBC HL,BC     ; the bell?
- 26772 LD A,H        ;
- 26773 OR L          ; }
+@bfix=LD BC,64
+ 26767 LD BC,65      ; {Is Horace one space below #IF({fix}>1)||the bell?|and
+ 26770 SBC HL,BC     ; one space to the right of the bell? (This should be
+ 26772 LD A,H        ; '#S/LD BC,64/', to check whether Horace is one space
+ 26773 OR L          ; below the bell.)||}
  26774 JR Z,26814    ; Jump if so.
 ; Horace has not sounded the alarm.
  26776 LD HL,(31940) ; Pick up the location of the bell in the current maze.
