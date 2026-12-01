@@ -70,3 +70,24 @@ bell from one space below it (which he would otherwise be able to do in mazes 3
 and 4).
 
 POKE #R26767(26768),64
+
+[Bug:blindPanic:Blind panic]
+When the guards are panicking, they're more likely to move <i>towards</i>
+Horace the further they are away from him.
+
+The reason for this is some dubious arithmetic in the routine at #R25562, which
+determines how a guard will move in relation to Horace. It does this by
+considering three factors: the direction in which the guard's currently moving,
+the directions in which he could move, and Horace's relative location. It
+computes a list of four 'probability parameters' - one for each of the
+directions left, down, right and up - influenced by the three factors with a
+little bit of randomness thrown in. The largest of these parameters determines
+the guard's next move.
+
+When the guard's aren't panicking, this scheme works reasonably well in making
+them gravitate towards Horace. But in panic mode, the NEG instruction at
+#R25788 can reduce a probability parameter below zero, i.e. to a high positive
+byte value, which is the opposite of the intended effect. The likelihood of
+this happening increases with the distance between Horace and the guard.
+
+POKE #R25648(25649),60 (ensures no parameters are reduced below zero)

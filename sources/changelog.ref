@@ -9,6 +9,7 @@ SectionType=BulletPoints
 - Added bugs:
   - #BUG(thrownForALoop)()
   - #BUG(unheadbuttableBell)()
+  - #BUG(blindPanic)()
 - Added trivia entries:
   - #FACT(variablePanicDuration)()
   - #FACT(variableLunchDrop)()

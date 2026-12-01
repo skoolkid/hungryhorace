@@ -19,6 +19,8 @@
 ; This disassembly contains fixes for the following bugs:
 ;   * Free extra life
 ;   * Broken guard counter
+;   * Unheadbuttable bell
+;   * Blind panic
 ; See https://skoolkit.ca/disassemblies/hungry_horace/reference/bugs.html for
 ; full descriptions of these bugs.
 @bfix+end
@@ -617,6 +619,7 @@ c25562 LD A,(28094)  ; Pick up the guard's return delay counter.
  25643 CP 2          ; Is there a wall or the maze exit or entrance in that
                      ; direction?
  25645 JP NC,25795   ; Jump if so with #REGc=0: that direction is blocked.
+@bfix=LD C,60        ; #REGc=60; this value determines the base probability
  25648 LD C,25       ; #REGc=25; this value determines the base probability
                      ; that the guard will turn 90 degrees in the direction
                      ; indicated by #REGb when his path is blocked.
@@ -710,7 +713,9 @@ c25562 LD A,(28094)  ; Pick up the guard's return delay counter.
  25787 POP AF        ; Restore the probability modifier to #REGa.
  25788 NEG           ; Negate #REGa, making it less likely that the guard will
                      ; move in the direction indicated by #REGb (towards
-                     ; Horace).
+                     ; Horace).#IF({fix}<2)|| This can also result in a high
+                     ; probability parameter value, which is a
+                     ; #BUG(blindPanic)(bug).||
  25790 JR 25793      ;
 *25792 POP AF        ; Restore the probability modifier to #REGa.
 *25793 ADD A,C       ; {Now #REGc holds the probability parameter for the
@@ -1338,8 +1343,8 @@ c26730 LD HL,(31851) ; Pick up Horace's current location.
 @bfix=LD BC,64
  26767 LD BC,65      ; {Is Horace one space below #IF({fix}>1)||the bell?|and
  26770 SBC HL,BC     ; one space to the right of the bell? (This should be
- 26772 LD A,H        ; '#S/LD BC,64/', to check whether Horace is one space
- 26773 OR L          ; below the bell.)||}
+ 26772 LD A,H        ; '#S/LD BC/,#N(64,4,,1)($)', to check whether Horace is
+ 26773 OR L          ; one space below the bell.)||}
  26774 JR Z,26814    ; Jump if so.
 ; Horace has not sounded the alarm.
  26776 LD HL,(31940) ; Pick up the location of the bell in the current maze.
@@ -2005,7 +2010,7 @@ c27663 PUSH HL       ; Push the address/location onto the stack.
 ;
 ;   HL Sprite location
 ; O:A 58 (cherry/strawberry/bell), 59 (guard), 60 (flower), or 0 (none of
-; . these)
+; .   these)
 ; O:F Zero flag set if #REGa is 0 (nothing found)
 @label=CHKATTRS
 c27680 PUSH BC       ; Save #REGbc.
@@ -2041,7 +2046,7 @@ c27680 PUSH BC       ; Save #REGbc.
 ;   E 0, or attribute value from previous call
 ;   HL Attribute file address
 ; O:E 58 (cherry/strawberry/bell), 59 (guard), 60 (flower), or 0 (none of
-; . these)
+; .   these)
 @label=CHKATTR
 c27718 LD A,(HL)     ; Pick up the attribute byte.
  27719 CP 59         ; Is it magenta?
