@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Routine at 25167</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Asm-c">
@@ -219,7 +220,7 @@ It's demo mode. Time to figure out where to move Horace next.
 <tr>
 <td class="address-2"><span id="25236"></span>25236</td>
 <td class="instruction">ADD A,2</td>
-<td class="comment-1" rowspan="2">Add 2 to Horace's animation frame; this has the effect of toggling his direction between up/down and left/right.</td>
+<td class="comment-1" rowspan="2">Add 2 to Horace's animation frame; this has the effect of reversing his direction.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="25238"></span>25238</td>
@@ -455,22 +456,21 @@ A game is in progress.
 <tr>
 <td class="address-1"><span id="25315"></span>25315</td>
 <td class="instruction">LD A,247</td>
-<td class="comment-1" rowspan="1">Read keys 1-2-3-4-5.</td>
+<td class="comment-1" rowspan="2">Read keys 1-2-3-4-5.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="25317"></span>25317</td>
 <td class="instruction">IN A,(254)</td>
-<td class="comment-1" rowspan="1">Is '3' (down) being pressed?</td>
 </tr>
 <tr>
 <td class="address-1"><span id="25319"></span>25319</td>
 <td class="instruction">AND 4</td>
-<td class="comment-1" rowspan="1">Jump if not.</td>
+<td class="comment-1" rowspan="1">Is '3' (down) being pressed?</td>
 </tr>
 <tr>
 <td class="address-1"><span id="25321"></span>25321</td>
 <td class="instruction">JR NZ,<a href="25167.html#25330">25330</a></td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Jump if not.</td>
 </tr>
 <tr>
 <td class="address-2"><span id="25323"></span>25323</td>
@@ -593,12 +593,12 @@ A game is in progress.
 <tr>
 <td class="address-1"><span id="25377"></span>25377</td>
 <td class="instruction">CALL <a href="27842.html">27842</a></td>
-<td class="comment-1" rowspan="1">Check the tiles in front of Horace.</td>
+<td class="comment-1" rowspan="1">Check the tiles next to Horace in the direction corresponding to the key just pressed.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="25380"></span>25380</td>
 <td class="instruction">CP 3</td>
-<td class="comment-1" rowspan="1">Is Horace facing a wall?</td>
+<td class="comment-1" rowspan="1">Is there a wall in that direction?</td>
 </tr>
 <tr>
 <td class="address-1"><span id="25382"></span>25382</td>
@@ -652,9 +652,9 @@ Next: <a href="25399.html">25399</a>
 </tr>
 </table>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../../asm/624F.html">Switch to hexadecimal</a>.</div>
 </footer>
 </body>

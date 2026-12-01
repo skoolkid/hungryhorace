@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Routine at 673A</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Asm-c">
@@ -59,12 +60,12 @@ Used by the routine at <a href="66A4.html">66A4</a>.
 <tr>
 <td class="address-1"><span id="6745"></span>6745</td>
 <td class="instruction">LD (<a href="6DB8.html#6DBE">$6DBE</a>),A</td>
-<td class="comment-1" rowspan="1">Reset the current guard's return delay counter.</td>
+<td class="comment-1" rowspan="1">Reset the return delay counter in the temporary guard buffer (this has no effect).</td>
 </tr>
 <tr>
 <td class="address-1"><span id="6748"></span>6748</td>
 <td class="instruction">LD HL,$4007</td>
-<td class="comment-1" rowspan="1">This is the display file address for the score.</td>
+<td class="comment-1" rowspan="1">This is the display file address for the number of lives remaining.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="674B"></span>674B</td>
@@ -158,7 +159,7 @@ When that address is 0, it sounds like this:
 <tr>
 <td class="address-1"><span id="676C"></span>676C</td>
 <td class="instruction">LD B,$09</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span> will count the characters in 'PASSES n ' (where 'n' in the number of lives remaining).</td>
+<td class="comment-1" rowspan="1"><span class="register">B</span> will count the characters in 'PASSES n ' (where 'n' is the number of lives remaining).</td>
 </tr>
 <tr>
 <td class="address-1"><span id="676E"></span>676E</td>
@@ -313,7 +314,7 @@ Now that's done, reinitialise Horace and the guards.
 <tr>
 <td class="address-1"><span id="67A7"></span>67A7</td>
 <td class="instruction">LD HL,<a href="6DA6.html#6DAC">$6DAC</a></td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the last of the four guard countdown timers.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the countdown timer for guard 1.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="67AA"></span>67AA</td>
@@ -617,9 +618,9 @@ Next: <a href="6821.html">6821</a>
 </tr>
 </table>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../dec/asm/26426.html">Switch to decimal</a>.</div>
 </footer>
 </body>

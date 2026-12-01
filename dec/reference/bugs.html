@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Bugs</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Bugs">
@@ -18,6 +19,9 @@
 <li><a href="#gameSlowdown">Game slowdown</a></li>
 <li><a href="#howManyLives">How many lives?</a></li>
 <li><a href="#whoAteMyLunch">Who ate my lunch?</a></li>
+<li><a href="#thrownForALoop">Thrown for a loop</a></li>
+<li><a href="#unheadbuttableBell">Unheadbuttable bell</a></li>
+<li><a href="#blindPanic">Blind panic</a></li>
 </ul>
 <div><span id="freeExtraLife"></span></div>
 <div class="box box-1">
@@ -89,10 +93,74 @@ direction, the one following effectively mops up the items that are obscured by
 the one in front.
 </div>
 </div>
+<div><span id="thrownForALoop"></span></div>
+<div class="box box-2">
+<div class="box-title">Thrown for a loop</div>
+<div class="paragraph">
+The loop at <a href="../asm/26276.html#26365">26365</a> is supposed to throw panicking guards out of the park, by
+first checking each of the guard countdown timers to see whether the
+corresponding guard is actually in play. However, it moves <span class="register">HL</span> through the
+timers at <a href="../asm/28070.html">28070</a> only one byte at a time instead of two, which can lead to it
+throwing out a guard that isn't even on screen.
+</div>
+<div class="paragraph">
+For example, if the first and second guards (corresponding to <span class="register">B</span>=4 and
+<span class="register">B</span>=3) are in play, but the third (<span class="register">B</span>=2) isn't, the loop reads the second
+guard's countdown timer when <span class="register">B</span>=2, finds it to be zero, and so throws the
+third guard out of the park. This sets his return delay counter to 90, so when
+his countdown timer actually reaches zero, another 90 passes are made through
+the main loop before his return delay counter reaches zero and he appears on
+screen (see <a href="../asm/26173.html">26173</a>).
+</div>
+</div>
+<div><span id="unheadbuttableBell"></span></div>
+<div class="box box-1">
+<div class="box-title">Unheadbuttable bell</div>
+<div class="paragraph">
+The routine at <a href="../asm/26730.html">26730</a> checks whether Horace has sounded the alarm by comparing
+his location with that of the bell. If the bell's coordinates are (X,Y), it
+counts the bell as rung if Horace's coordinates are (X,Y), (X-1,Y), (X+1,Y),
+(X,Y-1), or (X+1,Y+1). That last pair of coordinates should probably be (X,Y+1)
+(for symmetry with (X,Y-1)), and in practice means that Horace cannot ring the
+bell from one space below it (which he would otherwise be able to do in mazes 3
+and 4).
+</div>
+<div class="paragraph">
+POKE <a href="../asm/26730.html#26767">26768</a>,64
+</div>
+</div>
+<div><span id="blindPanic"></span></div>
+<div class="box box-2">
+<div class="box-title">Blind panic</div>
+<div class="paragraph">
+When the guards are panicking, they're more likely to move <i>towards</i>
+Horace the further they are away from him.
+</div>
+<div class="paragraph">
+The reason for this is some dubious arithmetic in the routine at <a href="../asm/25562.html">25562</a>, which
+determines how a guard will move in relation to Horace. It does this by
+considering three factors: the direction in which the guard's currently moving,
+the directions in which he could move, and Horace's relative location. It
+computes a list of four 'probability parameters' - one for each of the
+directions left, down, right and up - influenced by the three factors with a
+little bit of randomness thrown in. The largest of these parameters determines
+the guard's next move.
+</div>
+<div class="paragraph">
+When the guard's aren't panicking, this scheme works reasonably well in making
+them gravitate towards Horace. But in panic mode, the NEG instruction at
+<a href="../asm/25562.html#25788">25788</a> can reduce a probability parameter below zero, i.e. to a high positive
+byte value, which is the opposite of the intended effect. The likelihood of
+this happening increases with the distance between Horace and the guard.
+</div>
+<div class="paragraph">
+POKE <a href="../asm/25562.html#25648">25649</a>,60 (ensures no parameters are reduced below zero)
+</div>
+</div>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../../reference/bugs.html">Switch to hexadecimal</a>.</div>
 </footer>
 </body>

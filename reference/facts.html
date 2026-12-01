@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Trivia</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Facts">
@@ -17,6 +18,9 @@
 <li><a href="#1-2-3-4">1-2-3-4</a></li>
 <li><a href="#gameSpeed">Game speed</a></li>
 <li><a href="#variableFruitBonus">Variable fruit bonus</a></li>
+<li><a href="#variablePanicDuration">Variable panic duration</a></li>
+<li><a href="#variableLunchDrop">Variable lunch-drop interval</a></li>
+<li><a href="#edibleBell">Edible bell</a></li>
 </ul>
 <div><span id="tIsForToggling"></span></div>
 <div class="box box-1">
@@ -56,10 +60,43 @@ and 100 when moving left or right over the fruit (50 for each half of the
 fruit).
 </div>
 </div>
+<div><span id="variablePanicDuration"></span></div>
+<div class="box box-1">
+<div class="box-title">Variable panic duration</div>
+<div class="paragraph">
+The guard panic timer at <a href="../asm/6DAE.html">6DAE</a> is decremented once for each guard drawn (by
+the routine at <a href="../asm/663D.html">663D</a>) on each pass through the main loop. This means that
+when only one guard is in play, the panic lasts four times as long as it does
+when there are four guards.
+</div>
+</div>
+<div><span id="variableLunchDrop"></span></div>
+<div class="box box-2">
+<div class="box-title">Variable lunch-drop interval</div>
+<div class="paragraph">
+The lunch-drop countdown timer at <a href="../asm/7C65.html">7C65</a> is decremented once for each guard
+drawn (by the routine at <a href="../asm/6922.html">6922</a>) on each pass through the main loop. This
+means that when only one guard is in play, the interval between lunch drops is
+four times as long as the interval when there are four guards.
+</div>
+</div>
+<div><span id="edibleBell"></span></div>
+<div class="box box-1">
+<div class="box-title">Edible bell</div>
+<div class="paragraph">
+The routine at <a href="../asm/65A1.html">65A1</a> awards 10 points when Horace runs into an object whose
+attribute value is 60 (i.e. a flower with green INK), and 50 points if the
+object has any other attribute value. This means that the score increases not
+only when Horace eats a cherry or strawberry (attribute value 58: red INK), but
+also when he runs into the bell (attribute value 58). These 50 points for
+'eating' the bell are added just before 210 more points (60 + 150) are awarded
+for <a href="../asm/686A.html#68BE">sounding the alarm</a>.
+</div>
+</div>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../dec/reference/facts.html">Switch to decimal</a>.</div>
 </footer>
 </body>

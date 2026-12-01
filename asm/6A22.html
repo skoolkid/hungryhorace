@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Routine at 6A22</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Asm-c">
@@ -46,7 +47,7 @@ Used by the routines at <a href="6000.html">6000</a> and <a href="673A.html">673
 <tr>
 <td class="address-1"><span id="6A27"></span>6A27</td>
 <td class="instruction">LD HL,$0000</td>
-<td class="comment-1" rowspan="2">Initialise the first guard countdown timer to zero.</td>
+<td class="comment-1" rowspan="2">Initialise the countdown timer for guard 4 to zero.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="6A2A"></span>6A2A</td>
@@ -65,7 +66,7 @@ Used by the routines at <a href="6000.html">6000</a> and <a href="673A.html">673
 <tr>
 <td class="address-1"><span id="6A31"></span>6A31</td>
 <td class="instruction">LD (<a href="6DA6.html#6DA8">$6DA8</a>),HL</td>
-<td class="comment-1" rowspan="1">Initialise the second guard countdown timer.</td>
+<td class="comment-1" rowspan="1">Initialise the countdown timer for guard 3.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="6A34"></span>6A34</td>
@@ -75,7 +76,7 @@ Used by the routines at <a href="6000.html">6000</a> and <a href="673A.html">673
 <tr>
 <td class="address-1"><span id="6A36"></span>6A36</td>
 <td class="instruction">LD (<a href="6DA6.html#6DAA">$6DAA</a>),HL</td>
-<td class="comment-1" rowspan="1">Initialise the third guard countdown timer.</td>
+<td class="comment-1" rowspan="1">Initialise the countdown timer for guard 2.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="6A39"></span>6A39</td>
@@ -85,7 +86,7 @@ Used by the routines at <a href="6000.html">6000</a> and <a href="673A.html">673
 <tr>
 <td class="address-1"><span id="6A3B"></span>6A3B</td>
 <td class="instruction">LD (<a href="6DA6.html#6DAC">$6DAC</a>),HL</td>
-<td class="comment-1" rowspan="1">Initialise the fourth guard countdown timer.</td>
+<td class="comment-1" rowspan="1">Initialise the countdown timer for guard 1.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="6A3E"></span>6A3E</td>
@@ -105,9 +106,9 @@ Next: <a href="6A3F.html">6A3F</a>
 </tr>
 </table>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../dec/asm/27170.html">Switch to decimal</a>.</div>
 </footer>
 </body>

@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Routine at 63DA</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Asm-c">
@@ -288,7 +289,7 @@ Four passes are made through the following loop, one for each direction the guar
 <tr>
 <td class="address-2"><span id="643E"></span>643E</td>
 <td class="instruction">ADD A,$02</td>
-<td class="comment-1" rowspan="2">Add 2 to the guard's current animation frame; this has the effect of toggling his direction between up/down and left/right.</td>
+<td class="comment-1" rowspan="2">Add 2 to the guard's current animation frame; this has the effect of reversing his direction.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="6440"></span>6440</td>
@@ -625,7 +626,7 @@ Four passes are made through the following loop, one for each direction the guar
 <tr>
 <td class="address-1"><span id="64BC"></span>64BC</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1">Negate <span class="register">A</span>, making it less likely that the guard will move in the direction indicated by <span class="register">B</span> (towards Horace).</td>
+<td class="comment-1" rowspan="1">Negate <span class="register">A</span>, making it less likely that the guard will move in the direction indicated by <span class="register">B</span> (towards Horace). This can also result in a high probability parameter value, which is a <a href="../reference/bugs.html#blindPanic">bug</a>.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="64BE"></span>64BE</td>
@@ -812,7 +813,7 @@ The guard is about to enter a tunnel.
 <tr>
 <td class="address-1"><span id="64F9"></span>64F9</td>
 <td class="instruction">LD BC,(<a href="6FCF.html">$6FCF</a>)</td>
-<td class="comment-1" rowspan="1">Pick up the the tunnel offset.</td>
+<td class="comment-1" rowspan="1">Pick up the tunnel offset.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="64FD"></span>64FD</td>
@@ -912,9 +913,9 @@ Next: <a href="651E.html">651E</a>
 </tr>
 </table>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../dec/asm/25562.html">Switch to decimal</a>.</div>
 </footer>
 </body>

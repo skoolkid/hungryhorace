@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Routine at 27718</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Asm-c">
@@ -51,7 +52,7 @@ Used by the routine at <a href="27680.html">27680</a>.
 </tr>
 <tr>
 <td class="register">E</td>
-<td class="register-desc">58 (cherry/strawberry), 59 (guard), 60 (flower), or 0 (none of these)</td>
+<td class="register-desc">58 (cherry/strawberry/bell), 59 (guard), 60 (flower), or 0 (none of these)</td>
 </tr>
 </table>
 </td>
@@ -79,7 +80,7 @@ Used by the routine at <a href="27680.html">27680</a>.
 <tr>
 <td class="address-1"><span id="27725"></span>27725</td>
 <td class="instruction">JR Z,<a href="27718.html#27736">27736</a></td>
-<td class="comment-1" rowspan="1">Jump if so (there is a cherry or strawberry here).</td>
+<td class="comment-1" rowspan="1">Jump if so (there is a cherry, strawberry or bell here).</td>
 </tr>
 <tr>
 <td class="address-1"><span id="27727"></span>27727</td>
@@ -109,7 +110,7 @@ Used by the routine at <a href="27680.html">27680</a>.
 <tr>
 <td class="address-2"><span id="27736"></span>27736</td>
 <td class="instruction">LD D,A</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=58 (cherry or strawberry).</td>
+<td class="comment-1" rowspan="1"><span class="register">D</span>=58 (cherry, strawberry or bell).</td>
 </tr>
 <tr>
 <td class="address-1"><span id="27737"></span>27737</td>
@@ -123,12 +124,12 @@ Used by the routine at <a href="27680.html">27680</a>.
 <tr>
 <td class="address-1"><span id="27740"></span>27740</td>
 <td class="instruction">JR Z,<a href="27718.html#27751">27751</a></td>
-<td class="comment-1" rowspan="1">Jump if so (it doesn't matter that there's also a cherry or strawberry here).</td>
+<td class="comment-1" rowspan="1">Jump if so (it doesn't matter that there's also a cherry or strawberry or bell here).</td>
 </tr>
 <tr>
 <td class="address-1"><span id="27742"></span>27742</td>
 <td class="instruction">LD E,D</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=58 (cherry or strawberry).</td>
+<td class="comment-1" rowspan="1"><span class="register">E</span>=58 (cherry, strawberry or bell).</td>
 </tr>
 <tr>
 <td class="address-1"><span id="27743"></span>27743</td>
@@ -143,7 +144,7 @@ Used by the routine at <a href="27680.html">27680</a>.
 <tr>
 <td class="address-1"><span id="27746"></span>27746</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2">Have we already detected a guard, cherry, strawberry or flower at the sprite's location?</td>
+<td class="comment-1" rowspan="2">Have we already detected a guard, cherry, strawberry, bell or flower at the sprite's location?</td>
 </tr>
 <tr>
 <td class="address-1"><span id="27747"></span>27747</td>
@@ -177,9 +178,9 @@ Next: <a href="27752.html">27752</a>
 </tr>
 </table>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../../asm/6C46.html">Switch to hexadecimal</a>.</div>
 </footer>
 </body>

@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Routine at 6000</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Asm-c">
@@ -512,12 +513,12 @@ This entry point is used when moving from one maze to the next by the routines a
 <tr>
 <td class="address-2"><span id="60E9"></span>60E9</td>
 <td class="instruction">LD A,(<a href="7C63.html">$7C63</a>)</td>
-<td class="comment-1" rowspan="1">Pick up the current maze number (0-3).</td>
+<td class="comment-1" rowspan="1">Pick up the current maze number (0-3, or 255 at the start of a game).</td>
 </tr>
 <tr>
 <td class="address-1"><span id="60EC"></span>60EC</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="2">Is it 0, 1 or 2?</td>
+<td class="comment-1" rowspan="2">Is it 255, 0, 1 or 2?</td>
 </tr>
 <tr>
 <td class="address-1"><span id="60ED"></span>60ED</td>
@@ -1005,7 +1006,7 @@ This entry point is used by the routine at <a href="673A.html">673A</a> after Ho
 <tr>
 <td class="address-2"><span id="61D4"></span>61D4</td>
 <td class="instruction">LD HL,(<a href="6FCF.html#6FD5">$6FD5</a>)</td>
-<td class="comment-1" rowspan="1">Pick up the bell location for the current maze.</td>
+<td class="comment-1" rowspan="1">Pick up the entrance location for the current maze.</td>
 </tr>
 <tr>
 <td class="address-2"><span id="61D7"></span>61D7</td>
@@ -1183,9 +1184,9 @@ Next: <a href="6229.html">6229</a>
 </tr>
 </table>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../dec/asm/24576.html">Switch to decimal</a>.</div>
 </footer>
 </body>

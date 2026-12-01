@@ -3,6 +3,7 @@
 <head>
 <title>Hungry Horace: Routine at 26276</title>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="stylesheet" type="text/css" href="../style.css" />
 </head>
 <body class="Asm-c">
@@ -257,7 +258,7 @@ Now we throw the guards out of the park.
 <tr>
 <td class="address-1"><span id="26365"></span>26365</td>
 <td class="instruction">LD HL,<a href="28070.html">28070</a></td>
-<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the first guard countdown timer.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at the countdown timer for guard 4.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="26368"></span>26368</td>
@@ -272,7 +273,7 @@ Now we throw the guards out of the park.
 <tr>
 <td class="address-1"><span id="26371"></span>26371</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Set the zero flag if this guard is already in play.</td>
+<td class="comment-1" rowspan="3">Set the zero flag if this guard is already in play. There should be another 'INC HL' here, which is a <a href="../reference/bugs.html#thrownForALoop">bug</a>.</td>
 </tr>
 <tr>
 <td class="address-1"><span id="26372"></span>26372</td>
@@ -402,9 +403,9 @@ Next: <a href="26426.html">26426</a>
 </tr>
 </table>
 <footer>
-<div class="release">The complete Hungry Horace RAM disassembly 20260410</div>
+<div class="release">The complete Hungry Horace RAM disassembly 20261201</div>
 <div class="copyright">&#169; 1982 Beam Software. &#169; 2026 Richard Dymond.</div>
-<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.0.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div><a href="../../asm/66A4.html">Switch to hexadecimal</a>.</div>
 </footer>
 </body>
