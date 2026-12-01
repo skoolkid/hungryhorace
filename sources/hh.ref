@@ -12,7 +12,7 @@ Game=Hungry Horace
 Logo=#LOGO0,0(logo)
 LinkInternalOperands=1
 LinkOperands=CALL,DEFW,DJNZ,JP,JR,LD
-Release=The complete Hungry Horace RAM disassembly 20260410
+Release=The complete Hungry Horace RAM disassembly 20261201
 
 [Paths]
 CodeFiles={address#IF({base}==16)(:04#S/X/)}.html
